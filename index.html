@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cool Stuff</title>
+  <link rel="preload" href="assets/fonts/bb3ef058b751a6ad-s.p.woff2" as="font" crossorigin type="font/woff2">
+  <style>
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 100 800;
+      font-display: swap;
+      src: url(assets/fonts/bb3ef058b751a6ad-s.p.woff2) format("woff2");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #e6e6e6;
+      --bg-200: #ccc;
+      --bg-300: #b3b3b3;
+      --bg-800: #333;
+      --bg-900: #1a1a1a;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg);
+      color: var(--bg-900);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.025em;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.25rem 16rem;
+    }
+
+    .page-header {
+      padding: 5rem 0 1rem;
+    }
+
+    .page-title {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      opacity: 0.45;
+      font-size: 0.9rem;
+      margin-bottom: 5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 6rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.3;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* COMPONENT 1: Scroll-animated character */
+    /* ══════════════════════════════════════ */
+    .char-demo-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 3rem;
+      padding: 3rem 2.5rem;
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    .char-sticky-col {
+      flex-shrink: 0;
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+    }
+
+    .char-sprite-viewport {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+      margin-left: 20px;
+    }
+
+    .char-sprite-mover {
+      position: absolute;
+      width: 200px;
+      height: 160px;
+    }
+
+    .char-sprite-sheet {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .char-emoji-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      margin-left: 20px;
+      margin-bottom: -10px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .char-group:hover .char-emoji-wrap { opacity: 1; }
+
+    .char-emoji-mover {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+    }
+
+    .char-emoji-sheet {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .char-shadow {
+      display: block;
+      margin-left: 20px;
+      margin-top: -10px;
+      width: 40px;
+      height: 15px;
+      image-rendering: pixelated;
+      pointer-events: none;
+      position: relative;
+      z-index: -1;
+    }
+
+    .char-scroll-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .char-scroll-content p {
+      margin: 0 0 1.5rem;
+      opacity: 0.7;
+    }
+
+    .char-direction-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      background: rgba(0,0,0,0.06);
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 1rem;
+      transition: opacity 0.2s;
+    }
+
+    .char-hint {
+      font-size: 0.75rem;
+      opacity: 0.3;
+      letter-spacing: 0.06em;
+      margin-top: 2rem;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* COMPONENT 2: Piano                     */
+    /* ══════════════════════════════════════ */
+    .piano-wrap {
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.07);
+      padding: 2.5rem;
+    }
+
+    .piano-body {
+      background: var(--bg-200);
+      border: 2px solid var(--bg-900);
+      border-radius: 4px;
+      padding: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .piano-keys {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      min-width: fit-content;
+      position: relative;
+      height: 180px;
+    }
+
+    .piano-key {
+      position: relative;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: background 0.08s;
+      flex-shrink: 0;
+    }
+
+    .piano-key--white {
+      width: 28px;
+      height: 160px;
+      background: #fff;
+      border: 1.5px solid var(--bg-900);
+      border-radius: 0 0 3px 3px;
+      z-index: 1;
+      margin-right: -1px;
+    }
+
+    .piano-key--white:active,
+    .piano-key--white.active {
+      background: #e0e0e0;
+    }
+
+    .piano-key--black {
+      width: 18px;
+      height: 100px;
+      background: var(--bg-900);
+      border: 1.5px solid #000;
+      border-radius: 0 0 2px 2px;
+      z-index: 2;
+      margin-left: -9px;
+      margin-right: -9px;
+    }
+
+    .piano-key--black:active,
+    .piano-key--black.active {
+      background: #444;
+    }
+
+    .piano-key-label {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.5rem;
+      opacity: 0.3;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .piano-key--black .piano-key-label {
+      color: #fff;
+      opacity: 0.4;
+    }
+
+    .piano-hint {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.3;
+      margin-top: 1.25rem;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="page-wrap">
+
+      <div class="page-header">
+        <h1 class="page-title">Cool Stuff</h1>
+        <p class="page-subtitle">Interesting things I found on other websites.</p>
+      </div>
+
+      <!-- ══════════════════════════════════════ -->
+      <!-- COMPONENT 1: Scroll-animated character -->
+      <!-- ══════════════════════════════════════ -->
+      <div class="section">
+        <p class="section-label">01 — Scroll character</p>
+
+        <div class="char-demo-wrap">
+          <div class="char-sticky-col">
+            <div class="char-group" id="charGroup">
+              <div class="char-emoji-wrap" id="charEmoji">
+                <div id="charEmojiMover" class="char-emoji-mover" style="top: 0; left: 0;">
+                  <img class="char-emoji-sheet" src="assets/images/emoji.png" alt="Emoji">
+                </div>
+              </div>
+              <div class="char-sprite-viewport">
+                <div id="charSpriteMover" class="char-sprite-mover" style="top: 0; left: 0;">
+                  <img id="charSpriteSheet" class="char-sprite-sheet" src="assets/images/sprite-sheet.png" alt="Character">
+                </div>
+              </div>
+              <img class="char-shadow" src="assets/images/shadow.png" alt="">
+            </div>
+          </div>
+
+          <div class="char-scroll-content">
+            <div id="charDirectionBadge" class="char-direction-badge">Direction: idle &rarr;</div>
+            <p>Scroll down inside this panel to see the character animate. He walks down when you scroll down, walks up when you scroll back, and returns to idle when you stop.</p>
+            <p>On hover, an emoji bubble appears above his head — cycling through different expressions each time you hover.</p>
+            <p>The animation is driven entirely by a sprite sheet: a single PNG that contains all frames arranged in a grid. JavaScript maps scroll direction to a sequence of background-position offsets, cycling through them every 120ms.</p>
+            <p>The character becomes "sticky" as you scroll — he stays fixed in the viewport alongside the content, just like on the homepage.</p>
+            <p>Scroll back up to see the walk-up animation trigger.</p>
+            <p>The shadow underneath softly grounds him to the page.</p>
+            <p class="char-hint">&uarr; scroll up to walk back</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════ -->
+      <!-- COMPONENT 2: Piano                     -->
+      <!-- ══════════════════════════════════════ -->
+      <div class="section">
+        <p class="section-label">02 — Piano</p>
+
+        <div class="piano-wrap">
+          <div class="piano-body">
+            <div class="piano-keys" id="pianoKeys"></div>
+          </div>
+          <p class="piano-hint">Click the keys or use your keyboard to play</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+  /* ═══════════════════════════════════════════ */
+  /* Scroll character                            */
+  /* ═══════════════════════════════════════════ */
+  (function () {
+    var SPRITES = {
+      right: ["0px 0px", "0px -40px", "0px -80px", "0px -120px"],
+      down:  ["0px -160px", "-40px 0px", "-40px -40px", "-40px -80px", "-40px -120px", "-40px -160px", "-80px 0px", "-80px -40px"],
+      up:    ["-80px -80px", "-80px -120px", "-80px -160px", "-120px 0px", "-120px -40px", "-120px -80px", "-120px -120px", "-120px -160px"]
+    };
+
+    var EMOJIS = {
+      typing:  ["0px -160px", "0px -160px", "-40px 0px", "-40px 0px", "-40px -40px", "-40px -40px"],
+      smiley:  ["0px 0px","0px 0px","0px 0px","0px 0px","0px -40px","0px 0px","0px -40px","0px 0px","0px 0px","0px 0px","0px 0px"],
+      heart:   ["0px -80px","0px -80px","0px -80px","0px -80px","0px -80px","0px -80px","0px -80px","0px -80px","0px -120px","0px -80px","0px -120px"],
+      glasses: ["-40px -120px","-40px -160px","-80px 0px","-80px -40px","-80px -80px","-80px -120px","-80px -160px","-120px 0px","-120px -40px","-120px -80px","-120px -120px","-120px -160px","-40px -120px","-40px -120px","-40px -120px","-40px -120px"],
+      battery: ["-160px 0px","-160px 0px","-160px -40px","-160px -40px","-160px -80px","-160px -80px","-160px -120px","-160px -120px","-160px -160px","-160px -160px"]
+    };
+
+    var emojiKeys = Object.keys(EMOJIS);
+    var currentDir = SPRITES.right;
+    var currentEmoji = EMOJIS[emojiKeys[Math.floor(Math.random() * emojiKeys.length)]];
+    var spriteFrame = 0, emojiFrame = 0, lastScrollY = 0, idleTimeout = null;
+    var isHovering = false, showTyping = true;
+
+    var spriteMover = document.getElementById('charSpriteMover');
+    var emojiMover  = document.getElementById('charEmojiMover');
+    var group       = document.getElementById('charGroup');
+    var badge       = document.getElementById('charDirectionBadge');
+
+    function applySprite(pos) {
+      var p = pos.split(' ');
+      spriteMover.style.top  = p[0] || '0px';
+      spriteMover.style.left = p[1] || '0px';
+    }
+
+    function applyEmoji(pos) {
+      var p = pos.split(' ');
+      emojiMover.style.top  = p[0] || '0px';
+      emojiMover.style.left = p[1] || '0px';
+    }
+
+    setInterval(function () {
+      spriteFrame = (spriteFrame + 1) % currentDir.length;
+      emojiFrame  = (emojiFrame  + 1) % currentEmoji.length;
+      applySprite(currentDir[spriteFrame]);
+      if (isHovering || showTyping) {
+        applyEmoji(showTyping ? EMOJIS.typing[emojiFrame % EMOJIS.typing.length] : currentEmoji[emojiFrame]);
+      }
+    }, 120);
+
+    function onScroll() {
+      var y = window.scrollY;
+      if (y > lastScrollY) setDir(SPRITES.down, 'down &darr;');
+      else if (y < lastScrollY) setDir(SPRITES.up, 'up &uarr;');
+      lastScrollY = y;
+      clearTimeout(idleTimeout);
+      idleTimeout = setTimeout(function () { setDir(SPRITES.right, 'idle &rarr;'); }, 120);
+    }
+
+    function setDir(frames, label) {
+      if (currentDir === frames) return;
+      currentDir = frames;
+      spriteFrame = 0;
+      badge.innerHTML = 'Direction: ' + label;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    group.addEventListener('mouseenter', function () {
+      isHovering = true; showTyping = false;
+      currentEmoji = EMOJIS[emojiKeys[Math.floor(Math.random() * emojiKeys.length)]];
+      emojiFrame = 0;
+    });
+
+    group.addEventListener('mouseleave', function () {
+      isHovering = false;
+      setTimeout(function () { if (!isHovering) showTyping = false; }, 300);
+    });
+
+    applySprite(currentDir[0]);
+    applyEmoji(EMOJIS.typing[0]);
+  })();
+
+  /* ═══════════════════════════════════════════ */
+  /* Piano                                       */
+  /* ═══════════════════════════════════════════ */
+  (function () {
+    var NOTES = [
+      "C3","Db3","D3","Eb3","E3","F3","Gb3","G3","Ab3","A3","Bb3","B3",
+      "C4","Db4","D4","Eb4","E4","F4","Gb4","G4","Ab4","A4","Bb4","B4",
+      "C5","Db5","D5","Eb5","E5"
+    ];
+
+    // Keyboard mapping (bottom two rows)
+    var KEY_MAP = {
+      'a':'C3','w':'Db3','s':'D3','e':'Eb3','d':'E3','f':'F3','t':'Gb3',
+      'g':'G3','y':'Ab3','h':'A3','u':'Bb3','j':'B3',
+      'k':'C4','o':'Db4','l':'D4','p':'Eb4',';':'E4',"'":'F4',
+      'z':'F3','x':'G3','c':'A3','v':'B3','b':'C4','n':'D4','m':'E4'
+    };
+
+    var audioCtx = null;
+    var buffers = {};
+    var container = document.getElementById('pianoKeys');
+
+    function isBlack(note) { return note.includes('b'); }
+
+    // Preload audio buffers
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      NOTES.forEach(function (note) {
+        fetch('assets/audio/' + note + '.mp3')
+          .then(function (r) { return r.arrayBuffer(); })
+          .then(function (buf) { return audioCtx.decodeAudioData(buf); })
+          .then(function (decoded) { buffers[note] = decoded; });
+      });
+    }
+
+    function playNote(note) {
+      initAudio();
+      if (!buffers[note]) return;
+      var source = audioCtx.createBufferSource();
+      var gain = audioCtx.createGain();
+      gain.gain.value = 0.5;
+      source.buffer = buffers[note];
+      source.connect(gain);
+      gain.connect(audioCtx.destination);
+      source.start(0);
+    }
+
+    // Build keyboard UI
+    NOTES.forEach(function (note) {
+      var btn = document.createElement('button');
+      btn.className = 'piano-key ' + (isBlack(note) ? 'piano-key--black' : 'piano-key--white');
+      btn.dataset.note = note;
+
+      var label = document.createElement('span');
+      label.className = 'piano-key-label';
+      label.textContent = note;
+      btn.appendChild(label);
+
+      btn.addEventListener('mousedown', function () {
+        playNote(note);
+        btn.classList.add('active');
+      });
+      btn.addEventListener('mouseup', function () { btn.classList.remove('active'); });
+      btn.addEventListener('mouseleave', function () { btn.classList.remove('active'); });
+
+      // Touch support
+      btn.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        playNote(note);
+        btn.classList.add('active');
+      });
+      btn.addEventListener('touchend', function () { btn.classList.remove('active'); });
+
+      container.appendChild(btn);
+    });
+
+    // Keyboard input
+    var activeKeys = {};
+    document.addEventListener('keydown', function (e) {
+      if (e.repeat) return;
+      var note = KEY_MAP[e.key.toLowerCase()];
+      if (!note || activeKeys[e.key]) return;
+      activeKeys[e.key] = true;
+      playNote(note);
+      var btn = container.querySelector('[data-note="' + note + '"]');
+      if (btn) btn.classList.add('active');
+    });
+
+    document.addEventListener('keyup', function (e) {
+      var note = KEY_MAP[e.key.toLowerCase()];
+      delete activeKeys[e.key];
+      if (!note) return;
+      var btn = container.querySelector('[data-note="' + note + '"]');
+      if (btn) btn.classList.remove('active');
+    });
+
+    // Init audio on first interaction
+    document.addEventListener('click', initAudio, { once: true });
+    document.addEventListener('keydown', initAudio, { once: true });
+  })();
+  </script>
+</body>
+</html>
