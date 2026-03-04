@@ -166,6 +166,21 @@ z-index: 0  →  Background (color/texture)
 
 The rule: **effects should feel like looking through a window, not standing in the rain.**
 
+*Ambient sound (the third layer):*
+
+Each weather state has an optional ambient sound — short, subtle, toggle-able by the visitor. Sound plays on interaction (not autoplay) and loops seamlessly.
+
+| State | Sound |
+|---|---|
+| **Dawn** | A single sustained note — warm, rising. Like a room waking up. |
+| **Storm** | Distant rumble. Not dramatic thunder — the storm is outside the window, not inside. |
+| **Calm** | Near silence. Maybe a faint tone so low you're not sure it's there. The absence of sound *is* the sound. |
+| **Night** | Nothing. Or the faintest hum. Stillness has a sound — it's the sound of paying attention. |
+
+The rule: **sound should feel like the room you're in, not a soundtrack playing at you.** A visitor should wonder "wait, is the site making that sound?" before they're sure. If the sound is noticeable on first listen, it's too loud.
+
+Technical approach: A single `<WeatherAudio state="storm" />` component. Wraps the Web Audio API or Howler.js. Fades between states. Mute toggle persists in localStorage. Respects `prefers-reduced-motion` by defaulting to muted.
+
 *Technical approach — scalable by design:*
 
 The weather effects are wrapped in a single component (`<WeatherLayer state="storm" />`). The rest of the app passes a state and doesn't care what renders inside.

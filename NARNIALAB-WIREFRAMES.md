@@ -2,13 +2,14 @@
 
 ---
 
-## #1 — The Lab: Homepage (Featured Expedition + Recent Work)
+## #1 — The Lab: Homepage
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │  NarniaLab                          Lost Artefacts  |  About   │
 ├─────────────────────────────────────────────────────────────────┤
-│        ● Live: Storm ⛈  |  3 experiments running  ⓘ           │
+│  ● Storm ⛈                                                     │
+│  "3 dashboard experiments running simultaneously"               │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  FEATURED EXPERIMENT                                            │
@@ -16,22 +17,19 @@
 │  Made in 1 week with Claude Code                                │
 │  Designer: Steve  |  Iterations: 4                              │
 │                                                                 │
-│                    ┌───────────┐                                 │
-│                    │           │                                 │
-│    ┌───────────────┤  V1 thumb ├───────────────┐                │
-│    │               │  (small)  │               │                │
-│    │               └───────────┘               │                │
-│    │                                           │  ┌─────────┐  │
-│    │                                           │  │  V2      │  │
-│    │            ACTIVE VERSION                 │  │  thumb   │  │
-│    │             (full size)                   │  │ (small)  │  │
-│    │                                           │  └─────────┘  │
-│    │                                           │               │
-│    │                                           │               │
-│    └───────────────────────────────────────────┘               │
-│    V1 Prompt: ~~~~~~~~~~~                                       │
+│  ┌─────────────────────────────────────────────────┐            │
+│  │                                                 │            │
+│  │                                                 │            │
+│  │                                                 │            │
+│  │                                                 │            │
+│  │              Hero Image                         │            │
+│  │          (latest / best version)                │            │
+│  │                                                 │            │
+│  │                                                 │            │
+│  │                                                 │            │
+│  └─────────────────────────────────────────────────┘            │
 │                                                                 │
-│    See interaction model below.                                 │
+│  ──── Follow the lineage →                                      │
 │                                                                 │
 │  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─  │
 │                                                                 │
@@ -47,6 +45,13 @@
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+### Homepage Notes
+
+- **No carousel/tree on homepage.** The featured experiment shows a single hero image — the latest or best version. Full visual impact, no interaction complexity.
+- **"Follow the lineage"** is the entry point into the expedition page where the full tree lives. The homepage teases, the expedition delivers.
+- **Weather bar (Option A):** Weather state (icon + label) on top, lab note (designer's voice) directly below it. Same bar, two layers — system mood + human context.
+- **Recent cards** are a horizontal row of clickable previews — expeditions and dispatches mixed together.
 
 ---
 
@@ -68,16 +73,16 @@
 │    │               │  (small)  │               │                │
 │    │               └───────────┘               │                │
 │    │                                           │  ┌─────────┐  │
-│    │                                           │  │  V2      │  │
+│    │                                           │  │  V3      │  │
 │    │            ACTIVE VERSION                 │  │  thumb   │  │
-│    │             (full size)                   │  │ (small)  │  │
+│    │               (V2)                        │  │ (small)  │  │
 │    │                                           │  └─────────┘  │
 │    │                                           │               │
 │    │                                           │               │
 │    └───────────────────────────────────────────┘               │
-│    Active Prompt: ~~~~~~~~~~~                                   │
-│                                                                 │
-│    See interaction model below.                                 │
+│    V2 Prompt: "Add warm gradient, bigger recipe cards"          │
+│    V2 Intent: Trying to make it feel more inviting              │
+│    V2 Verdict: ✓ Gradient works, cards still too rigid          │
 │                                                                 │
 │                                                                 │
 │  Made in 1 day with Claude Code & Magic Pattern                 │
@@ -89,16 +94,18 @@
 
 ---
 
-## Lineage Tree Carousel — Interaction Model
+## Lineage Tree — Interaction Model
 
-The lineage tree viewer is a **carousel of versions**. One version is always active (center, full size). The others appear as **smaller thumbnails** — preview echoes of the active image.
+The lineage tree viewer uses a **carousel** for navigating versions. One version is active (center, full size). Adjacent versions appear as **smaller thumbnails** — scaled-down instances of the same screenshot.
 
-### Layout (3 versions example)
+### Linear Trunk (Default)
+
+Most expeditions are linear: V1 → V2 → V3 → V4. The carousel handles this naturally.
 
 ```
                      ┌─────────┐
                      │ PREV    │  ← small thumbnail, top or left
-                     │ (V1)    │     partially visible / faded
+                     │ (V1)    │     same image, scaled down
                      └────┬────┘
                           │
     ┌─────────────────────┴─────────────────────┐
@@ -113,36 +120,38 @@ The lineage tree viewer is a **carousel of versions**. One version is always act
                           │
                      ┌────┴────┐
                      │ NEXT    │  ← small thumbnail, right
-                     │ (V3)    │     partially visible / faded
+                     │ (V3)    │     same image, scaled down
                      └─────────┘
 
-    Active Prompt: "Make the recipe cards larger and add
+    V2 Prompt: "Make the recipe cards larger and add
     a warm gradient background"
+    V2 Intent: ...
+    V2 Verdict: ...
 ```
 
 ### Click / Tap Behavior
 
-Clicking a **thumbnail** triggers a swap animation:
+Clicking a **thumbnail** swaps it with the active version:
 
 ```
 BEFORE (V2 is active):
                     ┌───────┐
-                    │  V1   │  (small, top)
+                    │  V1   │  (small, prev)
                     └───┬───┘
    ┌────────────────────┴────────────────────┐   ┌───────┐
-   │              V2 (active)                │   │  V3   │ (small, right)
+   │              V2 (active)                │   │  V3   │ (small, next)
    └─────────────────────────────────────────┘   └───────┘
 
 
-  User clicks V3 thumbnail →
+  User clicks V3 →
 
 
 AFTER (V3 is now active):
                     ┌───────┐
-                    │  V2   │  (small, top — was center)
+                    │  V2   │  (small, prev — was active)
                     └───┬───┘
    ┌────────────────────┴────────────────────┐
-   │              V3 (active)                │    no next → end of tree
+   │              V3 (active)                │    no next → end of trunk
    └─────────────────────────────────────────┘
 ```
 
@@ -150,23 +159,14 @@ AFTER (V3 is now active):
 
 | Action | What happens |
 |---|---|
-| **Click next thumbnail (right)** | Active slides left + shrinks to thumbnail. Next thumbnail slides to center + grows to full size. |
-| **Click prev thumbnail (top/left)** | Active slides right + shrinks to thumbnail. Prev thumbnail slides to center + grows to full size. |
+| **Click next (right)** | Active slides left + shrinks. Next slides to center + grows. |
+| **Click prev (top/left)** | Active slides right + shrinks. Prev slides to center + grows. |
 | **Transition** | Smooth ease-out, ~400ms. Scale + position animate simultaneously. |
-| **Prompt text** | Crossfades to match the newly active version. |
+| **Prompt / intent / verdict** | Crossfade to match the newly active version. |
 
-### Rules
+### Fork Points — Where the Carousel Pauses
 
-- **Always 1 active version** at full size in center.
-- **Thumbnails are smaller instances of the same image** — not different assets. They are the same design screenshot, just scaled down.
-- **Thumbnails hint at what's next** — they give a preview without requiring navigation.
-- **Only adjacent versions show as thumbnails.** If V3 is active, only V2 (prev) and V4 (next) are visible. Others are off-screen.
-- **Dead ends / forks:** If a version has branches, multiple thumbnails may appear on the right side (one per branch). The user chooses which path to follow.
-- **First version:** No prev thumbnail — just the active image + next thumbnail(s).
-- **Last version:** No next thumbnail — just prev + the active image.
-- **Prompt updates with active version.** Each version carries its own prompt text below the carousel.
-
-### With Branches (Fork Example)
+Forks are rare but they're the most interesting moments. When the active version has branches, the carousel **breaks its linear flow** to surface the decision:
 
 ```
                     ┌───────┐
@@ -178,9 +178,23 @@ AFTER (V3 is now active):
    │                                         │   │ V3b   │ (branch B)
    └─────────────────────────────────────────┘   └───────┘
 
-   Two possible next paths. Clicking either one
-   makes it the active version.
+   Two thumbnails appear on the right — one per branch.
+   The visitor chooses which path to follow.
+
+   After choosing → back to normal carousel along that branch.
 ```
+
+The fork isn't a UI problem — it's a **content moment.** The designer faced a choice, and now so does the visitor. The carousel pausing here makes the decision visible instead of flattening it.
+
+### Rules
+
+- **Always 1 active version** at full size in center.
+- **Thumbnails are smaller instances of the same screenshot** — not different assets. Same image, scaled down.
+- **Only adjacent versions visible.** If V3 is active, only V2 (prev) and V4 (next) show as thumbnails.
+- **First version:** No prev thumbnail. Just active + next.
+- **Last version:** No next thumbnail. Just prev + active.
+- **Each version carries:** prompt, intent (one sentence why), verdict (did it work?). All update on swap.
+- **Fork points:** Multiple thumbnails on the right (one per branch). Visitor picks a path.
 
 ---
 
@@ -215,7 +229,7 @@ AFTER (V3 is now active):
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-**No carousel.** Dispatches are single designs — one image, one prompt, metadata. No fox. Quick and self-contained.
+**No carousel, no tree.** Dispatches are single designs — one image, one prompt, metadata. No fox. Quick, self-contained.
 
 ---
 
@@ -264,9 +278,10 @@ AFTER (V3 is now active):
 | Element | Behavior |
 |---|---|
 | **Nav** | "NarniaLab" (homepage) or "← Back 2 the Lab" + "Lost Artefacts \| About" |
-| **Weather bar** | Homepage only — current state, icon, lab note |
-| **Fox** | High in Expeditions & Lost Artefacts, absent in Dispatches |
-| **Lineage carousel** | Active version full-size center, adjacent versions as small thumbnails. Click to swap with slide+scale animation. |
-| **Prompts** | Always shown below active version. Updates on carousel swap. |
-| **Metadata** | Tools used, designer, iteration count — always at page bottom |
-| **Lost Artefacts** | Renamed from "Compost Heap" — same concept, better label |
+| **Weather bar** | Homepage only. Weather state (icon + label) on top, lab note (designer's voice) below. Two layers, one bar. |
+| **Fox** | High in Expeditions & Lost Artefacts. Absent in Dispatches and homepage. |
+| **Homepage** | Single hero image for featured experiment. "Follow the lineage" entry point. No tree on homepage. |
+| **Lineage tree** | Carousel for linear trunk. Pauses at fork points to surface the designer's decision. Lives on expedition pages only. |
+| **Prompts** | Shown below active version with intent + verdict. Updates on carousel swap. |
+| **Metadata** | Tools used, designer, iteration count — always at page bottom. |
+| **Lost Artefacts** | Renamed from "Compost Heap" — same concept. |
