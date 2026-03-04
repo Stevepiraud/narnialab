@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  /* NarniaLab color palette — to be refined with the design */
+  --color-lab-bg: #0a0a0f;
+  --color-lab-surface: #12121a;
+  --color-lab-border: #1e1e2e;
+  --color-lab-text: #e4e4ef;
+  --color-lab-muted: #6b6b80;
+  --color-lab-accent: #c4a35a;
+
+  /* Weather state accents */
+  --color-weather-dawn: #d4956a;
+  --color-weather-storm: #7a8ec4;
+  --color-weather-calm: #6b9a7a;
+  --color-weather-night: #4a4a6a;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-lab-bg);
+  color: var(--color-lab-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
